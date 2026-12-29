@@ -50,6 +50,9 @@ h2.title{font:400 2.6rem/1.2 Masthead,serif}
 @media(max-width:40rem){.masthead h1{gap:.45rem}.masthead h1 img{width:2.1em;height:2.1em}}
 img.reader{display:block;margin:0 auto .5rem;max-width:100%;height:auto}.caption{text-align:center;font-style:italic;color:var(--faint);margin:0 0 1.5rem}
 .masthead picture{display:flex;justify-content:center}
-@media(prefers-color-scheme:dark){:root{--ink:#f1f0ea;--paper:#1d1d1b;--brown:#d6d5cf;--gold:#f1f0ea;--faint:#a5a59e;color-scheme:dark}img.flourish{filter:invert(.93)}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--ink:#f1f0ea;--paper:#1d1d1b;--brown:#d6d5cf;--gold:#f1f0ea;--faint:#a5a59e;color-scheme:dark}:root:not([data-theme=light]) img.flourish{filter:invert(.93)}}
+:root[data-theme=dark]{--ink:#f1f0ea;--paper:#1d1d1b;--brown:#d6d5cf;--gold:#f1f0ea;--faint:#a5a59e;color-scheme:dark}:root[data-theme=dark] img.flourish{filter:invert(.93)}
 .masthead-seal{margin:0 0 1.5rem;text-align:center}.masthead-seal img{max-width:100%;height:auto}
 h2.section.desk{gap:.7rem}h2.section.desk::before,h2.section.desk::after{content:none}h2.desk picture{display:flex}
+.menu{position:relative;padding-left:5rem;padding-right:5rem}.theme{position:absolute;right:0;top:50%;transform:translateY(-50%);background:none;border:0;padding:.2rem 0;color:inherit;font:inherit;text-transform:uppercase;letter-spacing:.12em;cursor:pointer}
+@media(max-width:40rem){.menu{padding-left:0;padding-right:0}.theme{position:static;transform:none}}

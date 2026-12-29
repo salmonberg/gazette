@@ -8,9 +8,28 @@
       <img class="flourish" src="{{ "images/flourish.svg" | relURL }}" alt="">
       <div class="dateline"><span>Est. 2026</span><span>A quiet daily paper</span><span>{{ (time.In "America/Los_Angeles" now).Format "Monday, January 2, 2006" }}</span></div>
     </div>
-    <nav class="menu">{{ range site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}</nav>
+    <nav class="menu">{{ range site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}<button type="button" class="theme" aria-label="Switch between light and dark">Dark</button></nav>
   </header>
   <main>{{ block "main" . }}{{ end }}</main>
   <footer class="foot">&copy; {{ now.Year }} Salmonberg Gazette</footer>
+  <script>
+  (function(){
+    var root=document.documentElement,btn=document.querySelector('.theme'),mq=matchMedia('(prefers-color-scheme: dark)');
+    var sources=document.querySelectorAll('source[media*="prefers-color-scheme"]');
+    function paint(){
+      var t=root.dataset.theme,dark=t?t==='dark':mq.matches;
+      sources.forEach(function(s){s.media=dark?'all':'not all';});
+      btn.textContent=dark?'\u2600 Light':'\u263e Dark';
+    }
+    btn.addEventListener('click',function(){
+      var t=root.dataset.theme,dark=t?t==='dark':mq.matches;
+      root.dataset.theme=dark?'light':'dark';
+      try{localStorage.setItem('theme',root.dataset.theme);}catch(e){}
+      paint();
+    });
+    mq.addEventListener('change',paint);
+    paint();
+  })();
+  </script>
 </body>
 </html>
