@@ -4,7 +4,7 @@
 <body>
   <header>
     <div class="masthead">
-      <h1><a href="{{ site.Home.RelPermalink }}">Salmonberg</a><img src="{{ "images/crest.svg" | relURL }}" alt="SG crest"><a href="{{ site.Home.RelPermalink }}">Gazette</a></h1>
+      <h1><a href="{{ site.Home.RelPermalink }}">Salmonberg</a><picture><source srcset="{{ "images/crest-dark.svg" | relURL }}" media="(prefers-color-scheme: dark)"><img src="{{ "images/crest.svg" | relURL }}" alt="Salmonberg seal"></picture><a href="{{ site.Home.RelPermalink }}">Gazette</a></h1>
       <img class="flourish" src="{{ "images/flourish.svg" | relURL }}" alt="">
       <div class="dateline"><span>Est. 2026</span><span>A quiet daily paper</span><span>{{ (time.In "America/Los_Angeles" now).Format "Monday, January 2, 2006" }}</span></div>
     </div>
