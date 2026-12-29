@@ -2,4 +2,4 @@
 title: "About"
 ---
 
-The Salmonberg Gazette is a quiet daily paper.
+The Salmonberg Gazette is a quiet paper.
