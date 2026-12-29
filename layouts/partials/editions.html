@@ -1,8 +1,9 @@
 {{/* Time machine and editions for the stories passed in. */}}
-{{ $all := . }}
+{{ $all := .stories }}
+{{ $end := .end }}
 {{ $days := slice }}{{ range $all }}{{ $days = $days | append (.Date.Format "2006-01-02") }}{{ end }}
 {{ $days = uniq $days }}
-{{ $every := slice }}{{ range where site.RegularPages "Section" "in" (slice "workshop" "editorial") }}{{ $every = $every | append (.Date.Format "2006-01-02") }}{{ end }}
+{{ $every := slice }}{{ range where site.RegularPages "Section" "in" (slice "dispatches" "editorial") }}{{ $every = $every | append (.Date.Format "2006-01-02") }}{{ end }}
 {{ $every = uniq $every }}
 {{ if $days }}
 <nav class="timeline" aria-label="Time machine: choose an edition">
@@ -34,7 +35,7 @@
 </section>
 {{ end }}
 <div class="fin" aria-hidden="true"><picture><source srcset="{{ "images/salmon-mark-dark.svg" | relURL }}" media="(prefers-color-scheme: dark)"><img src="{{ "images/salmon-mark.svg" | relURL }}" alt="" width="44" height="44"></picture></div>
-<p class="end">That&rsquo;s all for this edition.</p>
+<p class="end">{{ $end }}</p>
 <script>
 (function(){
   var links=[].slice.call(document.querySelectorAll('.timeline a'));

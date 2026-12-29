@@ -8,7 +8,7 @@ disableHugoGeneratorInject: true
 menu:
   main:
     - { name: Home, pageRef: /, weight: 1 }
-    - { name: Workshop, pageRef: /workshop, weight: 2 }
+    - { name: Dispatches, pageRef: /dispatches, weight: 2 }
     - { name: Editorial, pageRef: /editorial, weight: 3 }
     - { name: About, pageRef: /about, weight: 5 }
 
@@ -17,3 +17,8 @@ params:
   description: "A quiet paper: reflections and notes."
   FooterText: "© Raj"
   paginate: 10
+
+markup:
+  goldmark:
+    parser:
+      attribute: { block: true }

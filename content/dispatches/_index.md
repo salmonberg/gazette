@@ -1,0 +1,4 @@
+---
+title: "Dispatches"
+aliases: ["/workshop/"]
+---

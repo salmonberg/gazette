@@ -158,4 +158,8 @@ h2.title{font-size:2rem}
 .fin picture{display:flex}
 .fin+.end{margin-top:.3rem}
 .cont{font-style:italic;white-space:nowrap;text-decoration:underline}
-@media(min-width:40.01rem) and (max-width:76rem){body{padding-right:6.5rem}}
+@media(min-width:40.01rem) and (max-width:76rem){body:has(.timeline){padding-right:6.5rem}}
+.column h3{text-align:center;font-size:1.1rem;margin:1.5rem 0 .2rem;padding-top:.8rem;border-top:1px solid #cbcbc6}.column h3+p{margin-top:.3rem;text-align:center}
+.column>h3:first-child{border-top:0;padding-top:0;margin-top:0}
+.column p.creed{margin-top:4rem;text-align:right;font-style:italic}.column p.sign{text-align:right;margin-top:.6rem}.column p.sign::first-line{font:400 1.7rem/1.4 Masthead,serif}
+.column p.sign{margin-bottom:5rem}.column h2+h3{border-top:0;margin-top:0;padding-top:0}

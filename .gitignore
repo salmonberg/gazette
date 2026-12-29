@@ -4,3 +4,5 @@ resources/
 .DS_Store
 _samples/
 publish.sh
+# test stories for local preview only
+content/*/sample-*.md

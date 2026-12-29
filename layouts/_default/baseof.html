@@ -8,7 +8,7 @@
       <div class="ear right">Established<br>2026</div>
       <h1><a href="{{ site.Home.RelPermalink }}">Salmonberg</a><picture><source srcset="{{ "images/crest-dark.svg" | relURL }}" media="(prefers-color-scheme: dark)"><img src="{{ "images/crest.svg" | relURL }}" alt="Salmonberg seal"></picture><a href="{{ site.Home.RelPermalink }}">Gazette</a></h1>
       <img class="flourish" src="{{ "images/flourish.svg" | relURL }}" alt="">
-      {{ $stories := (where site.RegularPages "Section" "in" (slice "workshop" "editorial")).ByDate.Reverse }}
+      {{ $stories := (where site.RegularPages "Section" "in" (slice "dispatches" "editorial")).ByDate.Reverse }}
       {{ $days := slice }}{{ range $stories }}{{ $days = $days | append (.Date.Format "2006-01-02") }}{{ end }}
       <div class="dateline"><span>Vol. I, No. {{ len (uniq $days) }}</span><span>{{ range first 1 $stories }}{{ .Date.Format "Monday, January 2, 2006" }}{{ end }}</span><span>Free to read</span></div>
     </div>
