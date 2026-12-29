@@ -52,4 +52,4 @@ img.reader{display:block;margin:0 auto .5rem;max-width:100%;height:auto}.caption
 .masthead picture{display:flex;justify-content:center}
 @media(prefers-color-scheme:dark){:root{--ink:#f1f0ea;--paper:#1d1d1b;--brown:#d6d5cf;--gold:#f1f0ea;--faint:#a5a59e;color-scheme:dark}img.flourish{filter:invert(.93)}}
 .masthead-seal{margin:0 0 1.5rem;text-align:center}.masthead-seal img{max-width:100%;height:auto}
-h2.section.desk{gap:1.1rem}h2.section.desk::before,h2.section.desk::after{content:none}h2.desk picture{display:flex}
+h2.section.desk{gap:.7rem}h2.section.desk::before,h2.section.desk::after{content:none}h2.desk picture{display:flex}
