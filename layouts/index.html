@@ -1,18 +1,14 @@
 {{ define "main" }}
-<div class="front">
-{{ range slice "workshop" "editorial" }}
-  {{ with site.GetPage . }}
-  <section>
-    <h2 class="section"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-    {{ range first 5 .RegularPages.ByDate.Reverse }}
-    <article class="story">
-      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
-      <p>{{ .Summary | plainify | htmlUnescape | truncate 180 }}</p>
-    </article>
-    {{ end }}
-  </section>
-  {{ end }}
+<div class="stories">
+{{ $pages := where site.RegularPages "Section" "in" (slice "workshop" "editorial") }}
+{{ range $i, $p := first 7 $pages.ByDate.Reverse }}
+  <article class="story">
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{ with .Params.subtitles }}<div class="decks">{{ range . }}<p>{{ . }}</p>{{ end }}</div>{{ end }}
+    <div class="byline"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>{{ with .CurrentSection }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ range .Params.tags }}<span>{{ . }}</span>{{ end }}</div>
+    <p>{{ if eq $i 0 }}{{ .Plain | htmlUnescape | truncate 1800 }}{{ else }}{{ .Summary | plainify | htmlUnescape | truncate 260 }}{{ end }}</p>
+  </article>
 {{ end }}
 </div>
+{{ with site.GetPage "archive" }}<p class="more"><a href="{{ .RelPermalink }}">View more &rarr;</a></p>{{ end }}
 {{ end }}

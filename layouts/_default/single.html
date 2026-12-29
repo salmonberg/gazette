@@ -1,6 +1,7 @@
 {{ define "main" }}
 <article class="column">
   <h2 class="{{ if .Date.IsZero }}section{{ else }}title{{ end }}">{{ .Title }}</h2>
+  {{ with .Params.subtitles }}<div class="decks">{{ range . }}<p>{{ . }}</p>{{ end }}</div>{{ end }}
   {{ if not .Date.IsZero }}<div class="meta">{{ .Date.Format "January 2, 2006" }}</div>{{ end }}
   {{ .Content }}
   <p><a href="{{ with .Parent }}{{ .RelPermalink }}{{ end }}" onclick="if(history.length>1){history.back();return false}">&larr; Back</a></p>

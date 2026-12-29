@@ -4,9 +4,11 @@
 <body>
   <header>
     <div class="masthead">
+      <div class="ear left">A quiet<br>daily paper</div>
+      <div class="ear right">Established<br>2026</div>
       <h1><a href="{{ site.Home.RelPermalink }}">Salmonberg</a><picture><source srcset="{{ "images/crest-dark.svg" | relURL }}" media="(prefers-color-scheme: dark)"><img src="{{ "images/crest.svg" | relURL }}" alt="Salmonberg seal"></picture><a href="{{ site.Home.RelPermalink }}">Gazette</a></h1>
       <img class="flourish" src="{{ "images/flourish.svg" | relURL }}" alt="">
-      <div class="dateline"><span>Est. 2026</span><span>A quiet daily paper</span><span>{{ (time.In "America/Los_Angeles" now).Format "Monday, January 2, 2006" }}</span></div>
+      <div class="dateline"><span>Vol. I</span><span>{{ (time.In "America/Los_Angeles" now).Format "Monday, January 2, 2006" }}</span><span>Free to read</span></div>
     </div>
     <nav class="menu">{{ range site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}<button type="button" class="theme" aria-label="Switch between light and dark">Dark</button></nav>
   </header>
