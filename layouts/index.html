@@ -1,0 +1,14 @@
+{{ define "main" }}
+<div class="articlecontainer archiveblock">
+{{ range slice "workshop" "editorial" }}
+  {{ with site.GetPage . }}
+    <h2 class="header"><a href="{{ .RelPermalink }}">{{ .Title | upper }}</a></h2>
+    <ol class="yearlist">
+    {{ range first 5 .RegularPages.ByDate.Reverse }}
+      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{ end }}
+    </ol>
+  {{ end }}
+{{ end }}
+</div>
+{{ end }}

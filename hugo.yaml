@@ -1,0 +1,20 @@
+baseURL: ''
+locale: en-us
+title: "Salmonberg Gazette"
+theme: hotnews
+disableKinds: [taxonomy, term]
+disableHugoGeneratorInject: true
+
+menu:
+  main:
+    - { name: Home, pageRef: /, weight: 1 }
+    - { name: Workshop, pageRef: /workshop, weight: 2 }
+    - { name: Editorial, pageRef: /editorial, weight: 3 }
+    - { name: Archive, pageRef: /archive, weight: 4 }
+    - { name: About, pageRef: /about, weight: 5 }
+
+params:
+  author: Raj
+  description: "A quiet daily paper: reflections and notes."
+  FooterText: "© Raj"
+  paginate: 10

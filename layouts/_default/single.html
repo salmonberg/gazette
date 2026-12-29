@@ -1,0 +1,10 @@
+{{ define "main" }}
+<div class="archiveblock">
+<article>
+  <header>{{ .Title | upper }}</header>
+  {{ if not .Date.IsZero }}<div class="meta">{{ .Date.Format "Jan 02, 2006" }}</div>{{ end }}
+  {{ .Content }}
+  <p><a href="javascript:history.back()">&larr; Back</a></p>
+</article>
+</div>
+{{ end }}
