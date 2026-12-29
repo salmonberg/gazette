@@ -56,3 +56,14 @@ img.reader{display:block;margin:0 auto .5rem;max-width:100%;height:auto}.caption
 h2.section.desk{gap:.7rem}h2.section.desk::before,h2.section.desk::after{content:none}h2.desk picture{display:flex}
 .menu{position:relative;padding-left:5rem;padding-right:5rem}.theme{position:absolute;right:0;top:50%;transform:translateY(-50%);background:none;border:0;padding:.2rem 0;color:inherit;font:inherit;text-transform:uppercase;letter-spacing:.12em;cursor:pointer}
 @media(max-width:40rem){.menu{padding-left:0;padding-right:0}.theme{position:static;transform:none}}
+/* compact masthead */
+.masthead{padding-top:.4rem}
+.masthead h1{font-size:clamp(1.55rem,6vw,3.6rem)}
+.masthead h1 img{width:1.8em;height:1.8em}
+.flourish{display:none}
+.dateline{margin-top:.3rem;padding:.2rem 0}
+.menu{padding-top:.25rem;padding-bottom:.25rem}
+main{padding-top:1rem}
+@media(max-width:40rem){.masthead h1{font-size:clamp(1.55rem,7.2vw,3rem)}.masthead h1 img{width:1.9em;height:1.9em}}
+.masthead h1{display:flex;flex-wrap:nowrap;justify-content:center}
+@media(min-width:40.01rem){.dateline{display:grid;grid-template-columns:1fr auto 1fr}.dateline span:last-child{justify-self:end}.dateline span:first-child{justify-self:start}}
