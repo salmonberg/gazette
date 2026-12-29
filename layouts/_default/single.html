@@ -1,10 +1,8 @@
 {{ define "main" }}
-<div class="archiveblock">
-<article>
-  <header>{{ .Title | upper }}</header>
-  {{ if not .Date.IsZero }}<div class="meta">{{ .Date.Format "Jan 02, 2006" }}</div>{{ end }}
+<article class="column">
+  <h2 class="title">{{ .Title }}</h2>
+  {{ if not .Date.IsZero }}<div class="meta">{{ .Date.Format "January 2, 2006" }}</div>{{ end }}
   {{ .Content }}
-  <p><a href="javascript:history.back()">&larr; Back</a></p>
+  <p><a href="{{ with .Parent }}{{ .RelPermalink }}{{ end }}" onclick="if(history.length>1){history.back();return false}">&larr; Back</a></p>
 </article>
-</div>
 {{ end }}

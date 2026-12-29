@@ -1,13 +1,17 @@
 {{ define "main" }}
-<div class="articlecontainer archiveblock">
+<div class="front">
 {{ range slice "workshop" "editorial" }}
   {{ with site.GetPage . }}
-    <h2 class="header"><a href="{{ .RelPermalink }}">{{ .Title | upper }}</a></h2>
-    <ol class="yearlist">
+  <section>
+    <h2 class="section"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
     {{ range first 5 .RegularPages.ByDate.Reverse }}
-      <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    <article class="story">
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      <p>{{ .Summary | plainify | htmlUnescape | truncate 180 }}</p>
+    </article>
     {{ end }}
-    </ol>
+  </section>
   {{ end }}
 {{ end }}
 </div>
