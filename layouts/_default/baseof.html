@@ -10,7 +10,7 @@
       <img class="flourish" src="{{ "images/flourish.svg" | relURL }}" alt="">
       {{ $stories := (where site.RegularPages "Section" "in" (slice "dispatches" "editorial")).ByDate.Reverse }}
       {{ $days := slice }}{{ range $stories }}{{ $days = $days | append (.Date.Format "2006-01-02") }}{{ end }}
-      <div class="dateline"><span>Vol. I, No. {{ len (uniq $days) }}</span><span>{{ range first 1 $stories }}{{ .Date.Format "Monday, January 2, 2006" }}{{ end }}</span><span>Free to read</span></div>
+      <div class="dateline"><span>Vol. I{{ with uniq $days }}, No. {{ len . }}{{ end }}</span><span>{{ range first 1 $stories }}{{ .Date.Format "Monday, January 2, 2006" }}{{ else }}First edition coming soon{{ end }}</span><span>Free to read</span></div>
     </div>
     <nav class="menu">{{ range site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}<button type="button" class="theme" aria-label="Switch between light and dark">Dark</button></nav>
   </header>
