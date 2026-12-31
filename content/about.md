@@ -8,7 +8,7 @@ To bring you stories that are truly helpful, in an edition that leaves you refre
 
 *A note from the Editor*
 
-The Salmonberg Gazette is a quiet paper. I publish it to share what I build, what I try, and what I make of the world of technology.
+Salmonberg Press is a quiet paper. I publish it to share what I build, what I try, and what I make of the world of technology.
 
 ### Dispatches
 

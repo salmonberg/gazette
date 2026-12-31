@@ -1,6 +1,6 @@
 baseURL: ''
 locale: en-us
-title: "Salmonberg Gazette"
+title: "Salmonberg Press"
 theme: hotnews
 disableKinds: [taxonomy, term]
 disableHugoGeneratorInject: true

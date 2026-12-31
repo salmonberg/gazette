@@ -6,7 +6,7 @@
     <div class="masthead">
       <div class="ear left">A quiet<br>paper</div>
       <div class="ear right">Established<br>2026</div>
-      <h1><a href="{{ site.Home.RelPermalink }}">Salmonberg</a><picture><source srcset="{{ "images/crest-dark.svg" | relURL }}" media="(prefers-color-scheme: dark)"><img src="{{ "images/crest.svg" | relURL }}" alt="Salmonberg seal"></picture><a href="{{ site.Home.RelPermalink }}">Gazette</a></h1>
+      <h1><a href="{{ site.Home.RelPermalink }}">Salmonberg</a><picture><source srcset="{{ "images/crest-dark.svg" | relURL }}" media="(prefers-color-scheme: dark)"><img src="{{ "images/crest.svg" | relURL }}" alt="Salmonberg seal"></picture><a href="{{ site.Home.RelPermalink }}">Press</a></h1>
       <img class="flourish" src="{{ "images/flourish.svg" | relURL }}" alt="">
       {{ $stories := (where site.RegularPages "Section" "in" (slice "dispatches" "editorial")).ByDate.Reverse }}
       {{ $days := slice }}{{ range $stories }}{{ $days = $days | append (.Date.Format "2006-01-02") }}{{ end }}
@@ -15,7 +15,7 @@
     <nav class="menu">{{ range site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}<button type="button" class="theme" aria-label="Switch between light and dark">Dark</button></nav>
   </header>
   <main>{{ block "main" . }}{{ end }}</main>
-  <footer class="foot">&copy; {{ now.Year }} Salmonberg Gazette</footer>
+  <footer class="foot">&copy; {{ now.Year }} Salmonberg Press</footer>
   <script>
   (function(){
     var root=document.documentElement,btn=document.querySelector('.theme'),mq=matchMedia('(prefers-color-scheme: dark)');
