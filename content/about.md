@@ -21,6 +21,6 @@ My own opinion on the story that caught my attention and seemed to matter most.
 I print what I want to read myself.
 {.creed}
 
-Rajkamal Thillai Manoharan  
+Raj  
 *Editor and Publisher*
 {.sign}
