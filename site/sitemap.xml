@@ -2,14 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://press.salmonberg.com/dispatches/</loc>
+    <lastmod>2027-01-01T12:59:00+00:00</lastmod>
+  </url><url>
+    <loc>https://press.salmonberg.com/dispatches/2/</loc>
+    <lastmod>2027-01-01T12:59:00+00:00</lastmod>
+  </url><url>
+    <loc>https://press.salmonberg.com/</loc>
+    <lastmod>2027-01-01T12:59:00+00:00</lastmod>
+  </url><url>
     <loc>https://press.salmonberg.com/about/</loc>
   </url><url>
     <loc>https://press.salmonberg.com/archive/</loc>
   </url><url>
-    <loc>https://press.salmonberg.com/dispatches/</loc>
-  </url><url>
     <loc>https://press.salmonberg.com/editorial/</loc>
-  </url><url>
-    <loc>https://press.salmonberg.com/</loc>
   </url>
 </urlset>

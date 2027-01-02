@@ -22,7 +22,7 @@
       <img class="flourish" src="../images/flourish.svg" alt="">
       
       
-      <div class="dateline"><span>Vol. I</span><span>First edition coming soon</span><span>Free to read</span></div>
+      <div class="dateline"><span>Vol. I, No. 1</span><span>Friday, January 1, 2027</span><span>Free to read</span></div>
     </div>
     <nav class="menu"><a href="../">Home</a><a href="../dispatches/">Dispatches</a><a href="../editorial/">Editorial</a><a href="../about/">About</a><button type="button" class="theme" aria-label="Switch between light and dark">Dark</button></nav>
   </header>
@@ -38,7 +38,215 @@
 
 
 
-<p class="end">The first edition is on its way.</p>
+<nav class="timeline" aria-label="Time machine: choose an edition">
+  <span class="tl-title">Editions</span>
+  <ol>
+  
+  
+    
+    <li class="tl-year">2027</li>
+    
+    <li><a href="#2027-01-01" data-day="2027-01-01" data-no="1" data-date="Friday, January 1, 2027">Jan 1</a></li>
+  
+  </ol>
+</nav>
+
+<section class="edition" data-day="2027-01-01">
+  <div class="stories">
+  
+  
+    <article class="story">
+      <h3><a href="../dispatches/2/">Keep It Simple and Do It Every Day</a></h3>
+      
+      <div class="byline"><span>By Raj</span><time datetime="2027-01-01">January 1, 2027</time><a href="../dispatches/">Dispatches</a></div>
+      
+
+
+
+
+
+  
+    
+      
+      
+        
+      
+      
+    
+  
+
+  
+    
+      
+    
+  
+
+  
+    
+      
+      
+        
+      
+      
+    
+  
+
+  
+    
+      
+    
+  
+
+  
+    
+      
+      
+        
+      
+      
+    
+  
+
+  
+    
+      
+    
+  
+
+  
+    
+      
+      
+        
+      
+      
+    
+  
+
+  
+    
+      
+    
+  
+
+  
+    
+      
+      
+      
+    
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+  
+
+
+
+
+
+  
+  
+    
+    
+  
+
+  
+  
+
+  
+  
+    
+    
+  
+
+  
+  
+
+  
+  
+    
+    
+  
+
+  
+  
+
+  
+  
+
+<div class="text">
+  
+    <p>New Year is a beginning of something new, and if you start doing something different, you have a better chance of changing your habits and routines for a better future. I wanted to build a small routine for myself that I can repeat consistently, by being very realistic and very consistent, so that this new routine can make a big difference this year.</p>
+    <aside class="pull C">Keep it simple and do it every day.</aside>
+  
+    <h4>I don&rsquo;t follow through</h4>
+    
+  
+    <p>I have good intentions, but I don&rsquo;t follow through. What I&rsquo;m doing at this moment has to be the most important thing that needs to be done right now. If I can choose and discipline enough to do that, then I think I would be different this year.</p>
+    
+  
+    <h4>My body and my food</h4>
+    
+  
+    <p>For that to happen, I have to fix my body. My body needs to be challenged every single day to its maximum limit. I should plan to stick to lean food for 6 days a week to work efficiently, and one day to feast, relax and reflect.</p>
+    
+  
+    <h4>Go to bed early</h4>
+    
+  
+    <p>If you want to wake up early in the morning, it doesn&rsquo;t start in the morning; it starts the previous night, with a simple, graceful plan of allowing you to sleep enough, calculating backwards from the time you want to wake up to the time you should go to bed. I clearly know carrying my phone to bed is not going to help me sleep, or scrolling the phone in bed is not going to help me sleep, so I should prepare to leave the phone in the kitchen and go to bed. I could switch it with some boring book that I can just read a page of, and then I&rsquo;m certainly going to fall asleep.</p>
+    
+  
+  <p class="more"><a class="cont" href="../dispatches/2/">Continued &rarr;</a></p>
+</div>
+
+    </article>
+  
+  </div>
+</section>
+
+<div class="fin" aria-hidden="true"><picture><source srcset="../images/salmon-mark-dark.svg" media="(prefers-color-scheme: dark)"><img src="../images/salmon-mark.svg" alt="" width="44" height="44"></picture></div>
+<p class="end">End of Dispatches</p>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.timeline a'));
+  var line=document.querySelectorAll('.dateline span');
+  var scale=document.querySelector('.timeline ol'),timer;
+  function offset(l){var a=l.getBoundingClientRect(),s=scale.getBoundingClientRect();
+    return {x:a.left+a.width/2-s.left-s.width/2,y:a.top+a.height/2-s.top-s.height/2};}
+  scale.addEventListener('scroll',function(){
+    clearTimeout(timer);
+    timer=setTimeout(function(){
+      var best,min=Infinity;
+      links.forEach(function(l){var o=offset(l),d=Math.abs(o.x)+Math.abs(o.y);if(d<min){min=d;best=l;}});
+      if(best&&!best.hasAttribute('aria-current')){history.replaceState(null,'','#'+best.dataset.day);show();}
+    },180);
+  });
+  scale.addEventListener('wheel',function(e){
+    if(scale.scrollWidth>scale.clientWidth&&Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();scale.scrollLeft+=e.deltaY;}
+  },{passive:false});
+  function show(){
+    var a=links.filter(function(l){return l.dataset.day===location.hash.slice(1);})[0]||links[0];
+    if(!a)return;
+    document.querySelectorAll('.edition').forEach(function(e){e.hidden=e.dataset.day!==a.dataset.day;});
+    links.forEach(function(l){if(l===a)l.setAttribute('aria-current','true');else l.removeAttribute('aria-current');});
+    var o=offset(a);scale.scrollLeft+=o.x;scale.scrollTop+=o.y;
+    line[0].textContent='Vol. I, No. '+a.dataset.no;
+    line[1].textContent=a.dataset.date;
+  }
+  addEventListener('hashchange',show);
+  document.addEventListener('DOMContentLoaded',show);
+})();
+</script>
 
 
 </main>
