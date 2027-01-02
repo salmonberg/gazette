@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Archive | Salmonberg Press</title>
+  <meta name="description" content="A quiet paper: reflections and notes.">
+  <link rel="canonical" href="https://press.salmonberg.com/archive/">
+  <link rel="icon" type="image/svg+xml" href="../images/sg.svg">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}</script>
+  
+  <link rel="stylesheet" href="../css/gazette.min.f3a7d1f5ba484c7b61dc7c19f53e486c03559a591e74ca3f3d043a45c4084906.css">
+</head>
+
+<body>
+  <header>
+    <div class="masthead">
+      <div class="ear left">A quiet<br>paper</div>
+      <div class="ear right">Established<br>2026</div>
+      <h1><a href="../">Salmonberg</a><picture><source srcset="../images/crest-dark.svg" media="(prefers-color-scheme: dark)"><img src="../images/crest.svg" alt="Salmonberg seal"></picture><a href="../">Press</a></h1>
+      <img class="flourish" src="../images/flourish.svg" alt="">
+      
+      
+      <div class="dateline"><span>Vol. I</span><span>First edition coming soon</span><span>Free to read</span></div>
+    </div>
+    <nav class="menu"><a href="../">Home</a><a href="../dispatches/">Dispatches</a><a href="../editorial/">Editorial</a><a href="../about/">About</a><button type="button" class="theme" aria-label="Switch between light and dark">Dark</button></nav>
+  </header>
+  <main>
+<div class="column sectionhead">
+  <h2 class="section">Archive</h2>
+</div>
+
+
+
+
+
+
+
+
+<p class="end">The first edition is on its way.</p>
+
+
+</main>
+  <footer class="foot">&copy; 2027 Salmonberg Press</footer>
+  <script>
+  (function(){
+    var root=document.documentElement,btn=document.querySelector('.theme'),mq=matchMedia('(prefers-color-scheme: dark)');
+    var sources=document.querySelectorAll('source[media*="prefers-color-scheme"]');
+    function paint(){
+      var t=root.dataset.theme,dark=t?t==='dark':mq.matches;
+      sources.forEach(function(s){s.media=dark?'all':'not all';});
+      btn.textContent=dark?'\u2600 Light':'\u263e Dark';
+    }
+    btn.addEventListener('click',function(){
+      var t=root.dataset.theme,dark=t?t==='dark':mq.matches;
+      root.dataset.theme=dark?'light':'dark';
+      try{localStorage.setItem('theme',root.dataset.theme);}catch(e){}
+      paint();
+    });
+    mq.addEventListener('change',paint);
+    paint();
+  })();
+  </script>
+</body>
+</html>

@@ -1,7 +1,0 @@
-{{ define "main" }}
-<div class="column sectionhead">
-  {{ if eq .Section "editorial" }}<h2 class="section desk"><picture><source srcset="{{ "images/pen-dark.svg" | relURL }}" media="(prefers-color-scheme: dark)"><img src="{{ "images/pen.svg" | relURL }}" alt="" width="60" height="34"></picture><span>{{ .Title }}</span><picture><source srcset="{{ "images/coffee-dark.svg" | relURL }}" media="(prefers-color-scheme: dark)"><img src="{{ "images/coffee.svg" | relURL }}" alt="" width="32" height="36"></picture></h2>
-  {{ else }}<h2 class="section">{{ .Title }}</h2>{{ end }}
-</div>
-{{ partial "editions.html" (dict "stories" .RegularPages.ByDate.Reverse "end" (printf "End of %s" .Title)) }}
-{{ end }}

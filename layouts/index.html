@@ -1,3 +1,0 @@
-{{ define "main" }}
-{{ partial "editions.html" (dict "stories" (where site.RegularPages "Section" "in" (slice "dispatches" "editorial")).ByDate.Reverse "end" "That’s all for this edition.") }}
-{{ end }}

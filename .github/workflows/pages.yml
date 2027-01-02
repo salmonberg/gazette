@@ -1,3 +1,4 @@
+# The website arrives already built in site/ (Press Studio publishes it). This only serves it.
 name: Deploy to GitHub Pages
 on:
   push:
@@ -11,25 +12,15 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: "0.172.1"
-      - id: pages
-        uses: actions/configure-pages@v6
-      - run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: public
   deploy:
-    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - uses: actions/checkout@v7
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
       - id: deployment
         uses: actions/deploy-pages@v5

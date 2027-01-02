@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Salmonberg Press</title>
+		<link>https://press.salmonberg.com/</link>
+		<description>Recent content on Salmonberg Press</description>
+		<generator>Hugo</generator>
+		<language>en-us</language>
+		
+		
+		
+		
+			<atom:link href="https://press.salmonberg.com/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>About</title>
+				<link>https://press.salmonberg.com/about/</link>
+				<pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+				<guid>https://press.salmonberg.com/about/</guid>
+				<description>&lt;h3 id=&#34;our-mission&#34;&gt;Our Mission&lt;/h3&gt;&#xA;&lt;p&gt;To bring you stories that are truly helpful, in an edition that leaves you refreshed and curious. Each edition holds a few stories chosen for its date. Each story opens with a few lines, so you can decide whether to read on.&lt;/p&gt;&#xA;&lt;p&gt;&lt;em&gt;A note from the Editor&lt;/em&gt;&lt;/p&gt;&#xA;&lt;p&gt;Salmonberg Press is a quiet paper. I publish it to share what I build, what I try, and what I make of the world of technology.&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>
